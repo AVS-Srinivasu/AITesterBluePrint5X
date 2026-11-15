@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baby Yoda Configuration Utility - Test Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #526171;
+      --line: #d5dde5;
+      --accent: #155e75;
+      --accent-light: #e8f4f6;
+      --paper: #ffffff;
+      --canvas: #f2f5f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.55 "Segoe UI", Arial, sans-serif;
+    }
+    main {
+      width: min(1100px, calc(100% - 32px));
+      margin: 28px auto;
+      padding: 42px 48px;
+      background: var(--paper);
+      box-shadow: 0 3px 18px #17212b18;
+    }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin: 0 0 8px; font-size: 2rem; }
+    h2 {
+      margin: 34px 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: 1.35rem;
+    }
+    h3 { margin: 20px 0 8px; font-size: 1.05rem; }
+    p { margin: 8px 0; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); }
+    .metadata, .coverage, .cases {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-light); }
+    .metadata th { width: 23%; }
+    .callout {
+      padding: 12px 15px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: .92rem; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 4px 0; }
+    .nowrap { white-space: nowrap; }
+    @media print {
+      body { background: #fff; font-size: 10.5pt; }
+      main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+      .cases { font-size: 9pt; }
+    }
+    @media (max-width: 700px) {
+      main { width: 100%; margin: 0; padding: 24px 18px; }
+      table { font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Test Plan</h1>
+    <p class="subtitle">Baby Yoda Configuration Utility (CU) — Control_Panels_Products_EST4_Lite (CPPEL)</p>
+    <table class="metadata">
+      <tbody>
+        <tr><th>Product</th><td>Baby Yoda</td></tr>
+        <tr><th>Product version in requirements</th><td>01.00</td></tr>
+        <tr><th>Plan basis</th><td>Baby Yoda system requirements CPPEL-34431 through CPPEL-34478 and CPPEL-34511 through CPPEL-34513 supplied for this plan</td></tr>
+        <tr><th>Plan status</th><td>Draft for execution planning; execution owner, dates, and test environment are TBD</td></tr>
+      </tbody>
+    </table>
+  </header>
+
+  <section>
+    <h2>1. Objective</h2>
+    <p>Verify that the Baby Yoda Configuration Utility implements the supplied requirements for project creation and import, panel and expander nodes, loops, modules, connectivity, ICG configuration, validation, and event routing. Confirm both expected user-visible behavior and the stated boundary conditions, defaults, and error messages.</p>
+  </section>
+
+  <section>
+    <h2>2. Scope</h2>
+    <h3>In scope</h3>
+    <ul>
+      <li>New-project initial state and import of IO64, VS1, and FX64 project files.</li>
+      <li>Panel/expander node creation options, Fire Alarm ML/SL node restrictions, and the Fire Alarm SL node maximum.</li>
+      <li>SL node defaults; loop creation, deletion, properties, extended addressing, and address-range behavior.</li>
+      <li>NACs, Control/Display Modules, default addresses, module limit, and Virtual Switches.</li>
+      <li>Active Ports choices and ICG creation, properties, CMS Account behavior, validations, service conflicts, and per-node limit.</li>
+      <li>Adding an ICG CMS Account to an Event Routing Group and routing behavior governed by CMS Priority.</li>
+    </ul>
+    <h3>Out of scope</h3>
+    <p>Features and quality attributes not specified in the supplied requirements. No additional performance, security, localization, platform-compatibility, or usability acceptance criteria are assumed by this plan.</p>
+  </section>
+
+  <section>
+    <h2>3. Test Environment</h2>
+    <table class="coverage">
+      <tbody>
+        <tr><th>Application</th><td>Baby Yoda Configuration Utility; version/build to be supplied before execution. Requirements identify product version 01.00.</td></tr>
+        <tr><th>Operating system / hardware</th><td>TBD. Not specified in the supplied requirements.</td></tr>
+        <tr><th>Test data</th><td>Valid and invalid IO64, VS1, and FX64 project files; projects containing applicable node types, loops, devices, services, CMS Accounts, and Event Routing Groups. Exact fixtures must be provided or approved before execution.</td></tr>
+        <tr><th>Dependencies</th><td>Any required project import fixtures and configuration state must be available. External services and physical hardware dependencies are not specified.</td></tr>
+        <tr><th>Execution setup</th><td>Record the actual CU build, OS, project fixture, and relevant configuration for each run. Values are TBD until the execution environment is selected.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. Defect Reporting Procedure</h2>
+    <ol>
+      <li>Log each discrepancy in the project-approved defect tracking system; the system and workflow are TBD.</li>
+      <li>Include a concise title, affected requirement ID(s), CU build/environment, starting project/configuration, reproducible steps, expected result, actual result, and test case ID.</li>
+      <li>Attach relevant screenshots or sanitized project evidence where useful. Do not include personal data, credentials, or unrelated user information.</li>
+      <li>Assign severity and priority using the project-approved definitions; those definitions were not included in the source requirements.</li>
+      <li>After a fix is available, rerun the failed scenario and relevant regression cases, recording the build and outcome.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>5. Test Strategy</h2>
+    <p>Use requirement-based functional testing of the CU interface and project configuration behavior. For each test, compare the observed project tree, property values, enabled/disabled controls, validation state, and messages with the stated expected result. Verify limits at the boundary (at limit and one attempt beyond it) where a limit is specified.</p>
+    <ul>
+      <li><strong>Positive tests:</strong> confirm successful project creation/import, node/loop/module/ICG setup, property editing, and valid event routing.</li>
+      <li><strong>Negative tests:</strong> use invalid imports, prohibited mixed node choices, over-limit additions, invalid address/configuration choices, forbidden service combinations, and invalid CMS Account values.</li>
+      <li><strong>State-transition tests:</strong> verify error clearance after correction, behavior on confirm/cancel, and that deleted or rejected items are not retained in the project tree/configuration.</li>
+      <li><strong>Boundary tests:</strong> verify the 20-panel SL maximum, one-loop limit, three-module limit, extended-address boundaries 1126–1250, and one-ICG-per-node rule.</li>
+      <li><strong>Traceability:</strong> use the coverage matrix below to associate every supplied requirement with one or more scenarios. Requirement IDs with a title but no additional acceptance detail are verified only to the extent specified by the accompanying requirement text.</li>
+    </ul>
+    <p class="callout"><strong>Execution note:</strong> The requirements refer to sample files and screenshots, but those attachments are not included as test fixtures in this plan. Use approved fixtures and the exact message text below when validating imports and error handling.</p>
+
+    <h3>Requirement-based test scenarios</h3>
+    <table class="cases">
+      <thead>
+        <tr><th class="nowrap">Case</th><th>Scenario / checks</th><th>Expected result</th><th>Requirements</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TP-01</td><td>Create a new project and inspect the landing page/project tree.</td><td>No pre-configured or default nodes appear; nodes are added only after explicit user action.</td><td>CPPEL-34431</td>
+        </tr>
+        <tr>
+          <td>TP-02</td><td>From Edge CU, import a valid IO64 project and then attempt an invalid/unimportable file.</td><td>Valid configuration is added to the Project Management projects list. Invalid file is rejected with an appropriate error message.</td><td>CPPEL-34511</td>
+        </tr>
+        <tr>
+          <td>TP-03</td><td>From Evolve CU, import a valid VS1 project and then attempt an invalid/unimportable file.</td><td>Valid configuration is added to the Project Management projects list. Invalid file is rejected with an appropriate error message.</td><td>CPPEL-34512</td>
+        </tr>
+        <tr>
+          <td>TP-04</td><td>From Evolve FX CU, import a valid FX64 project and then attempt an invalid/unimportable file.</td><td>Valid configuration is added to the Project Management projects list. Invalid file is rejected with an appropriate error message.</td><td>CPPEL-34513</td>
+        </tr>
+        <tr>
+          <td>TP-05</td><td>Right-click Panels &amp; Expander Nodes and inspect/select the available Add Fire Alarm ML Node, Add Fire Alarm SL Node, and Add SNP Expander Node options.</td><td>The three specified node creation options are available from the category context menu and the selected node is added.</td><td>CPPEL-34433</td>
+        </tr>
+        <tr>
+          <td>TP-06</td><td>Add a Fire Alarm ML Node; inspect options and attempt to add the other panel type. Repeat from a project containing a Fire Alarm SL Node.</td><td>After ML is present, only additional ML nodes can be created and Add Fire Alarm SL Node is disabled/unavailable. After SL is present, only additional SL nodes can be created and Add Fire Alarm ML Node is disabled/unavailable.</td><td>CPPEL-34434, CPPEL-34435</td>
+        </tr>
+        <tr>
+          <td>TP-07</td><td>Add SL nodes until there are 20 in the project; attempt to add one more.</td><td>Up to 20 SL nodes are allowed. The additional attempt is blocked and displays “Cannot add more than 20 Panels.”</td><td>CPPEL-34436</td>
+        </tr>
+        <tr>
+          <td>TP-08</td><td>Create an SL node; inspect its Loops category. Attempt to add another loop while one exists; delete the loop through the Loops category; add a loop again. Separately delete a loop from its details screen and respond to the confirmation.</td><td>An Integrated Loop is present by default. A second loop is prevented with “The maximum number of loops is 1.” Delete actions remove the loop from the project/tree; details-screen deletion removes it upon confirmation. Add Loop creates and displays a loop under Loops when within the maximum.</td><td>CPPEL-34439, CPPEL-34440, CPPEL-34441, CPPEL-34442, CPPEL-34443</td>
+        </tr>
+        <tr>
+          <td>TP-09</td><td>Inspect and edit loop properties, including Label, Alternate Label, Coder String, CID Text, Event Routing Group, System Address, Message Route, Loop Class, Enable Mapping, and Enable Extended Addressing. Check OTC channel and Hybrid detector conditions for Enable Mapping.</td><td>Properties have the specified editability, values, and defaults: Coder String is Unconfigured and accepts the stated four-digit range (0-0-0-0 to 35-35-35-35); Event Routing Group and Message Route default to All; Loop Class defaults to B; Enable Mapping defaults to No; extended addressing defaults unchecked. System Address is read-only. Enable Mapping is not visible, or is unchecked/disabled, for OTC; it is unchecked/disabled when Hybrid detectors are on the SLC.</td><td>CPPEL-34446</td>
+        </tr>
+        <tr>
+          <td>TP-10</td><td>With extended addressing initially off, try adding devices at addresses 1125, 1126, 1250, and 1251. Enable extended addressing and repeat for 1126 and 1250. Configure devices in that range, then disable the option and test both confirmation choices.</td><td>Off is the default; addresses 1126–1250 cannot be configured while off, and an attempted device addition displays “Extended Addressing is disabled. Cannot add devices to addresses 1126 - 1250.” When enabled, that range is available. Disabling while used displays the specified confirmation. Confirm removes those devices and their associated configurations and disables the option; cancel leaves configuration unchanged.</td><td>CPPEL-34444, CPPEL-34445, CPPEL-34447, CPPEL-34448</td>
+        </tr>
+        <tr>
+          <td>TP-11</td><td>Create an SL node and inspect NACs and Virtual Switches; edit each default item where configurable.</td><td>Two NACs and four Virtual Switches are created by default. The user can configure the NACs and Virtual Switches as required.</td><td>CPPEL-34450, CPPEL-34457</td>
+        </tr>
+        <tr>
+          <td>TP-12</td><td>Open the Control/Display Modules context menu; add an 8L8S Card and an 8L Card in separate configurations and inspect placement/default addresses.</td><td>Both options are available. Each card appears under Control/Display Modules. 8L8S defaults to indicator addresses 129–136 and switch addresses 1–8. 8L defaults to indicator addresses 129–136.</td><td>CPPEL-34452, CPPEL-34453, CPPEL-34454</td>
+        </tr>
+        <tr>
+          <td>TP-13</td><td>Add three Control/Display Modules to a Fire Alarm Node; attempt to add a fourth.</td><td>Three modules are allowed. The fourth is prevented and displays “You can add only three Control/Display Modules to a Fire Alarm Node.”</td><td>CPPEL-34455</td>
+        </tr>
+        <tr>
+          <td>TP-14</td><td>Inspect Active Ports on Fire Alarm Panel connectivity and SNP Expander Node connectivity.</td><td>Fire Alarm Panel offers eth0, eth1, and usb1. SNP Expander offers eth0, eth1, usb0, and usb1; usb0 is selected by default and disabled.</td><td>CPPEL-34469, CPPEL-34470</td>
+        </tr>
+        <tr>
+          <td>TP-15</td><td>Right-click Connectivity and add an ICG. Inspect project tree and details for the ICG service; view and configure CID Event Codes.</td><td>Add ICG is available; the ICG is created under Connectivity. Selecting the ICG service displays configured CID Event Codes in the details pane, where they can be viewed and configured.</td><td>CPPEL-34460, CPPEL-34461</td>
+        </tr>
+        <tr>
+          <td>TP-16</td><td>Inspect ICG properties and defaults; toggle Use Custom Test message and inspect field availability. Edit Label and Maskout Monitor Events.</td><td>The details pane displays the properties specified by CPPEL-34462/34463. Label defaults to ICG. Use Custom Test message defaults unchecked. Normal Message defaults to 160200000 and Abnormal Message to 160800000; both are disabled by default and enabled when Use Custom Test message is checked. Maskout Monitor Events defaults unchecked. Editable properties can be changed.</td><td>CPPEL-34462, CPPEL-34463</td>
+        </tr>
+        <tr>
+          <td>TP-17</td><td>Create an ICG and inspect its CMS Account child. Attempt to delete the default CMS Account.</td><td>One CMS Account is automatically created beneath ICG. Deletion is prevented with “Cannot delete an ICG CMS Account.”</td><td>CPPEL-34464, CPPEL-34465</td>
+        </tr>
+        <tr>
+          <td>TP-18</td><td>Leave CMS Account Number blank, then enter a valid value. Separately enter an invalid non-hexadecimal value and correct it.</td><td>Errors tab displays “CMS account number cannot be empty.” for blank input and keeps it active until a valid number is provided. Invalid input displays the specified invalid-CMS-account-number validation (“CMS account number will accept only hexadecimal values / invalid CMS account number.”); the error clears once a valid value is entered.</td><td>CPPEL-34466, CPPEL-34467</td>
+        </tr>
+        <tr>
+          <td>TP-19</td><td>Configure an ICG while usb1 is not active; then select usb1 in Active Ports.</td><td>Errors tab displays “usb1 port must be selected in the Active Ports list when ICG is configured.” while usb1 is not selected and the error clears after usb1 is selected.</td><td>CPPEL-34468</td>
+        </tr>
+        <tr>
+          <td>TP-20</td><td>With an ICG configured, attempt to add each listed service: Dialer, ECP Service, FireWorks, FSB Service, Printer, and SurGard.</td><td>Each service addition is blocked and displays “Dialer, ECP Service, FireWorks, FSB Service, Printer, or SurGard configuration is not permitted when ICG is already configured.”</td><td>CPPEL-34471</td>
+        </tr>
+        <tr>
+          <td>TP-21</td><td>In separate configurations, configure each listed service first, then attempt to add an ICG.</td><td>ICG addition is blocked for each service and displays “ICG configuration is not permitted when a Dialer, ECP Service, FireWorks, FSB Service, Printer, or SurGard is already configured.”</td><td>CPPEL-34472</td>
+        </tr>
+        <tr>
+          <td>TP-22</td><td>For Fire Alarm ML, Fire Alarm SL, and SNP Expander Nodes, add one ICG and attempt to add a second to the same node.</td><td>At most one ICG is allowed per node. The second attempt is prevented with “You can only add one ICG per panel.”</td><td>CPPEL-34473</td>
+        </tr>
+        <tr>
+          <td>TP-23</td><td>Add an ICG CMS Account as a member of an Event Routing Group. Inspect CMS Priority choices and save/check configurations with “IP, Telco and ICG” and with another available priority option.</td><td>The ICG CMS Account can be added to the group. “IP, Telco and ICG” is the required selection for that membership. ICG CMS Accounts are processed only at that priority; with any other option selected, the ICG CMS Account is ignored and receives no event routing.</td><td>CPPEL-34476, CPPEL-34477, CPPEL-34478</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>6. Test Schedule</h2>
+    <p>Specific dates, duration, and assigned owners were not provided. Confirm them before execution. The following is a dependency-ordered sequence, not a date commitment:</p>
+    <table class="coverage">
+      <thead><tr><th>Phase</th><th>Activities</th><th>Timing / completion condition</th></tr></thead>
+      <tbody>
+        <tr><td>1. Readiness</td><td>Confirm CU build, environment, fixtures, and approved defect workflow.</td><td>Dates TBD; complete before execution.</td></tr>
+        <tr><td>2. Project and node flows</td><td>Run TP-01 through TP-07.</td><td>After readiness.</td></tr>
+        <tr><td>3. Loop and module flows</td><td>Run TP-08 through TP-13.</td><td>After applicable node setup.</td></tr>
+        <tr><td>4. Connectivity and ICG</td><td>Run TP-14 through TP-22.</td><td>After applicable node/project setup.</td></tr>
+        <tr><td>5. Event routing and regression</td><td>Run TP-23; rerun failed cases and impacted scenarios after fixes.</td><td>Before exit review.</td></tr>
+        <tr><td>6. Closure</td><td>Review traceability, results, open defects, and deliverables.</td><td>At completion; date TBD.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>7. Test Deliverables</h2>
+    <ul>
+      <li>This test plan.</li>
+      <li>Execution record for TP-01 through TP-23, including pass/fail/blocked status, build/environment, and evidence references.</li>
+      <li>Defect records for deviations, with requirement and test-case traceability.</li>
+      <li>Completion summary containing requirement coverage, execution outcomes, unresolved defects, and any untested/blocked requirements.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Entry and Exit Criteria</h2>
+    <h3>Entry criteria</h3>
+    <ul>
+      <li>Testable CU build is identified and available.</li>
+      <li>Execution environment and approved test data for required import/configuration flows are available and recorded.</li>
+      <li>Applicable project/node setup steps can be performed, and the approved defect-reporting workflow is known.</li>
+      <li>Any requirement interpretation needed to execute unspecified details has been confirmed; no unsupported behavior is assumed.</li>
+    </ul>
+    <h3>Exit criteria</h3>
+    <ul>
+      <li>All in-scope scenarios have an execution result, or are explicitly marked blocked/not run with a reason.</li>
+      <li>Results are traceable to the supplied requirement IDs and defects are logged through the approved workflow.</li>
+      <li>Failures have been triaged; fixes have been retested where available, with impacted regression scenarios rerun.</li>
+      <li>Any remaining failures, blockers, or coverage gaps are documented for the release decision. Approval thresholds and acceptable residual defect levels are TBD and must be agreed by the project.</li>
+    </ul>
+  </section>
+
+  <footer class="muted small">
+    <p>Prepared from the supplied Baby Yoda requirements. Personal uploader details and attachment metadata have been excluded.</p>
+  </footer>
+</main>
+</body>
+</html>
