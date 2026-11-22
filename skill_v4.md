@@ -2,7 +2,7 @@
 
 ## Objective
 
-Generate complete, requirement-based manual test cases for the supplied
+Generate requirement-based manual test cases for the supplied
 product requirements, including relevant diagrams and UI screenshots.
 Test cases must provide sufficient coverage without inventing behaviour
 that is not defined by the requirement or supporting material.
@@ -61,70 +61,12 @@ steps in execution order and avoid combining unrelated actions.
 
 ## Requirement Analysis and Coverage
 
-Before writing test cases: 1. Read the entire requirement carefully,
+Before writing test cases: 
+1. Read the entire requirement carefully,
 including its title, description, acceptance criteria, notes, referenced
-requirements, and supplied diagrams or screenshots. 2. Identify the user
-flow, applicable conditions, inputs, configuration choices, validations,
-outputs, state changes, and relevant boundaries. 3. Identify any
-prerequisite configuration that must be completed before the main
-operation. For example, if Marketplace selection determines
-project-creation behaviour, select the required Marketplace **before**
-starting project creation. 4. If a diagram or screenshot exists, analyse
-it as an additional source of information. Use it to identify UI
-controls, available options, flows, decision points, alternate paths,
-relationships, and scenarios that may not be obvious from the text
-alone. 5. Map the identified scenarios to the proposed test steps and
-expected results. Ensure that the requirement is completely covered. 6.
-Where behaviour depends on a configuration choice (such as Marketplace),
-cover every applicable choice shown in the requirement or supplied UI
-evidence. Set the choice before performing the operation whose behaviour
-it controls. 7. Include only behaviour supported by the requirement,
-diagram, screenshot, or other context explicitly supplied by the user.
+requirements, and supplied diagrams or screenshots. 
 
-## Marketplace / Configuration-Driven Coverage
 
-When a requirement's behaviour depends on a Marketplace selection or
-another configuration option:
-
-1.  Inspect the supplied requirement and UI screenshot to identify **all
-    available options**. Do not test only a sample of the options when
-    the requirement/UI evidence provides a complete list.
-2.  Include every available Marketplace in the coverage unless the
-    requirement explicitly limits the scope.
-3.  Select the Marketplace **before** opening or completing the
-    project-creation flow, as applicable to the product workflow and the
-    user's clarification. Do not change the Marketplace after project
-    creation and treat that as equivalent coverage.
-4.  For each Marketplace, create a separate project or execute a fresh
-    end-to-end creation flow so the selected Marketplace is applied to
-    that project.
-5.  Verify the resulting behaviour or configuration for each Marketplace
-    against the requirement. Do not infer that two Marketplace options
-    behave identically unless the requirement explicitly defines the
-    same expected behaviour for them.
-6.  If multiple Marketplace options have the same explicitly specified
-    expected result, they may be covered within **one test case** by
-    repeating the creation flow for each option and checking the result
-    each time. Use a compact, readable sequence or a
-    marketplace/expected-result coverage table when it improves clarity.
-7.  If Marketplace options have different expected results, state the
-    expected result for each option clearly. Do not combine them into a
-    vague statement such as "correct configuration is applied."
-8.  Use the exact Marketplace names shown in the UI or requirement. Do
-    not invent additional Marketplace values.
-9.  If the screenshot shows a dropdown but does not establish the
-    expected behaviour for one or more options, ask the user for
-    clarification rather than assuming the behaviour.
-
-**Example based on supplied CPPEL-34431 context (use only when this
-exact context applies):** - Available Marketplaces shown: Arabic,
-Canada, International, Latin America, Middle East, and US. - US: a new
-project must contain an Edge-SL panel with ICG pre-configured. - Arabic,
-Canada, International, Latin America, and Middle East: a new project
-must contain a standard Edge-SL panel without ICG. - Cover all six
-options. Since the five non-US options share the same explicitly stated
-expected result, they may be covered in one comprehensive test case by
-creating and verifying a separate project for each option.
 
 ## Handling Unclear or Incomplete Requirements
 
@@ -146,8 +88,6 @@ the conflict and ask the user which source should take precedence.
 
 ## Output Quality Rules
 
--   Ensure every test case is directly traceable to the supplied
-    requirement and its Jira ID.
 -   Use clear, professional, simple language.
 -   Use consistent terminology from the requirement and product UI.
 -   Make expected results specific, observable, and verifiable.
