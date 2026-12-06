@@ -1,3 +1,5 @@
+# This is a Python program to demonstrate the use of lists in Python.
+
 Marks = [85, 90, 78, 92, 88]
 print("Srinivas's Marks are: ", Marks)
 
