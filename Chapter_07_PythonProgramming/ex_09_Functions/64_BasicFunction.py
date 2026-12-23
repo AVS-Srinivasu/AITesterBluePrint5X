@@ -1,8 +1,7 @@
-def Greet():
-	print("Hi")
-	print("Bye")
+def Greet(x):
+	print("Hi " + x)
+	print("Bye " + x)
 
-Greet()
-Greet()
-Greet()
-Greet()
+Greet("Alice")
+Greet("Bob")
+
