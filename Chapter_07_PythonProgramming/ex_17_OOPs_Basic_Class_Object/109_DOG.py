@@ -16,3 +16,5 @@ class Dog:
 
 print("Outside ?")
 chow = Dog()
+chow.name = "Chow"
+Dog.bark(chow)
