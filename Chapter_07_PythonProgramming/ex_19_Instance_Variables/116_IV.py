@@ -11,7 +11,7 @@ class Person:
 
     def talk(self):
         print(self.b)
-        print(l)
+        #print(l)
 
 P1 = Person()
 
